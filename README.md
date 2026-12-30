@@ -3,9 +3,22 @@
 **ML Lab Final · Team 12**  
 Sheikh Nasim Limon and Tawfiq Bin Wahed
 
-How many attacks can a detector miss when 98% of its alerts are correct? In the NSL-KDD experiment, Gaussian Naive Bayes raised only 63 false alarms but missed 9,740 of 12,833 attacks. This difference between precision and recall is one reason we compare papers by their evaluation methods as well as their scores.
+This project examines how machine learning models distinguish normal network traffic from attacks. It covers 30 papers and reproduces selected results from two of them on NSL-KDD.
+
+[Open in Google Colab](https://colab.research.google.com/github/tawfiq-wahed/Network-Intrusion-Detection-ML-Survey/blob/main/NSL_KDD.ipynb) · [View the notebook](NSL_KDD.ipynb)
 
 [Survey and references](survey/Team12_Survey.xlsx) · [Presentation](Team12_NIDS.pptx) · [Results](results/comparison.csv) · [Training log](logs/training.log)
+
+## What the scores mean
+
+Gaussian Naive Bayes raised 3,156 alerts. Of those, 3,093 were correct, giving **98.00% precision**. The same 3,093 detections accounted for only **24.10% recall** because the test set contained 12,833 attacks.
+
+| Model | Attacks detected | Attacks missed | False alarms |
+| --- | ---: | ---: | ---: |
+| Gaussian Naive Bayes | 3,093 | 9,740 | 63 |
+| Logistic regression | 8,010 | 4,823 | 724 |
+
+On the same test set, logistic regression caught 4,917 more attacks and raised 661 more false alarms. The choice depends on the cost of a missed attack and the time available to review alerts.
 
 ## Survey
 
@@ -31,11 +44,23 @@ Both experiments use the [NSL-KDD training and test files](https://github.com/de
 
 **P01.** The two models used all 125,973 training rows, one-hot encoding and min–max scaling without oversampling. The paper reports averages across seeds. The reproduction used one fit per model, so it cannot estimate variation across runs.
 
-**P02.** The experiment reserved 10% of the training file for validation and fit a 300-tree Random Forest on the remaining 113,375 rows for each of five seeds. The standard deviation of macro-F1 was 0.598 percentage points. The local encoder produced 122 features, while the paper reports 121. Differences in the encoded features and software versions could affect the scores. The runs do not isolate the cause.
+**P02.** The experiment set aside 10% of the training file without using it for tuning. It fit a 300-tree Random Forest on the remaining 113,375 rows for each of five seeds. The standard deviation of macro-F1 was 0.598 percentage points. The local encoder produced 122 features, while the paper reports 121. Differences in the encoded features and software versions could affect the scores. The runs do not isolate the cause.
 
 The [seven individual runs](results/runs.csv) cover the three baselines above. The neural models and explanation experiments in the original papers fall outside this comparison.
 
 ## Running the experiments
+
+**Google Colab.** Open the notebook above and select **Runtime → Run all**. A CPU runtime is sufficient. The cells download the data, encode the features, train the models and compare the results with the published tables.
+
+| Output | What to check |
+| --- | --- |
+| [Training log](logs/training.log) | Software versions, dataset sizes, model settings and seeds |
+| [Individual runs](results/runs.csv) | Two P01 fits and five P02 fits, including counts of correct and incorrect predictions |
+| [Comparison](results/comparison.csv) | Published and observed scores. For example, 75.39% minus 74.43% gives a difference of 0.96 percentage points. |
+
+A Colab run writes these files to the runtime. Download them before the session ends if you want to keep your run.
+
+**Local Python.**
 
 Run these commands from the repository root in a Python 3.12 environment. The first run downloads both data files and checks their SHA-256 hashes.
 
