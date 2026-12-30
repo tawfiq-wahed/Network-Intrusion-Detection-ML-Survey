@@ -1,0 +1,22 @@
+INFO:root:Python 3.12.16 sklearn 1.8.0 pandas 2.2.3 numpy 2.3.5
+INFO:root:https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTrain+.txt (125973, 43) 1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95
+INFO:root:https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTest+.txt (22544, 43) fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84
+INFO:root:P01 seed=42 LogisticRegression(max_iter=1000, random_state=42) train=(125973, 122) test=(22544, 122)
+INFO:root:{'paper': 'P01', 'model': 'LogisticRegression', 'seed': 42, 'accuracy': 0.7539478353442157, 'precision': 0.9171055644607282, 'recall': 0.6241720564170498, 'F1': 0.7428015022951732, 'macro_F1': 0.753484846211572, 'weighted_F1': 0.7520053660968187, 'balanced_accuracy': 0.7748087138227768, 'AUC': 0.8265967501870046, 'FAR': np.float64(0.07455462877149624), 'TN': 8987, 'FP': 724, 'FN': 4823, 'TP': 8010, 'seconds': 1.534}
+INFO:root:P01 seed=fixed GaussianNB() train=(125973, 122) test=(22544, 122)
+INFO:root:{'paper': 'P01', 'model': 'GaussianNB', 'seed': 'fixed', 'accuracy': 0.5651614620298083, 'precision': 0.9800380228136882, 'recall': 0.24101924725317542, 'F1': 0.38689098755394336, 'macro_F1': 0.525003279267882, 'weighted_F1': 0.5058768343277242, 'balanced_accuracy': 0.617265879418988, 'AUC': 0.7995465508963746, 'FAR': np.float64(0.006487488415199258), 'TN': 9648, 'FP': 63, 'FN': 9740, 'TP': 3093, 'seconds': 0.214}
+INFO:root:P02 seed=17 RandomForestClassifier(class_weight='balanced', n_estimators=300, n_jobs=4,
+                       random_state=17) train=(113375, 122) test=(22544, 122)
+INFO:root:{'paper': 'P02', 'model': 'RandomForestClassifier', 'seed': 17, 'accuracy': 0.7784332860184529, 'precision': 0.9685557149689143, 'recall': 0.6312631496921998, 'F1': 0.7643534462423928, 'macro_F1': 0.7776394496709431, 'weighted_F1': 0.775799540927866, 'balanced_accuracy': 0.8020902299794538, 'AUC': 0.9627126632475229, 'FAR': np.float64(0.027082689733292142), 'TN': 9448, 'FP': 263, 'FN': 4732, 'TP': 8101, 'seconds': 8.021}
+INFO:root:P02 seed=29 RandomForestClassifier(class_weight='balanced', n_estimators=300, n_jobs=4,
+                       random_state=29) train=(113375, 122) test=(22544, 122)
+INFO:root:{'paper': 'P02', 'model': 'RandomForestClassifier', 'seed': 29, 'accuracy': 0.7781671398154719, 'precision': 0.9685331418999761, 'recall': 0.6307956050806515, 'F1': 0.7640035864282007, 'macro_F1': 0.7773652279548628, 'weighted_F1': 0.7755148444893624, 'balanced_accuracy': 0.8018564576736796, 'AUC': 0.9620735347546588, 'FAR': np.float64(0.027082689733292142), 'TN': 9448, 'FP': 263, 'FN': 4738, 'TP': 8095, 'seconds': 8.103}
+INFO:root:P02 seed=41 RandomForestClassifier(class_weight='balanced', n_estimators=300, n_jobs=4,
+                       random_state=41) train=(113375, 122) test=(22544, 122)
+INFO:root:{'paper': 'P02', 'model': 'RandomForestClassifier', 'seed': 41, 'accuracy': 0.7777679205110007, 'precision': 0.968611477177429, 'recall': 0.6300163640614042, 'F1': 0.7634560906515581, 'macro_F1': 0.7769514015245409, 'weighted_F1': 0.7750825068942423, 'balanced_accuracy': 0.8015183251673512, 'AUC': 0.9629053229864956, 'FAR': np.float64(0.026979713726701677), 'TN': 9449, 'FP': 262, 'FN': 4748, 'TP': 8085, 'seconds': 9.019}
+INFO:root:P02 seed=53 RandomForestClassifier(class_weight='balanced', n_estimators=300, n_jobs=4,
+                       random_state=53) train=(113375, 122) test=(22544, 122)
+INFO:root:{'paper': 'P02', 'model': 'RandomForestClassifier', 'seed': 53, 'accuracy': 0.7649485450674237, 'precision': 0.9676017874875869, 'recall': 0.6074183745032339, 'F1': 0.7463258174158648, 'macro_F1': 0.7636749133362228, 'weighted_F1': 0.7612723282819575, 'balanced_accuracy': 0.7902708183915613, 'AUC': 0.9636647680259829, 'FAR': np.float64(0.026876737720111215), 'TN': 9450, 'FP': 261, 'FN': 5038, 'TP': 7795, 'seconds': 8.725}
+INFO:root:P02 seed=67 RandomForestClassifier(class_weight='balanced', n_estimators=300, n_jobs=4,
+                       random_state=67) train=(113375, 122) test=(22544, 122)
+INFO:root:{'paper': 'P02', 'model': 'RandomForestClassifier', 'seed': 67, 'accuracy': 0.772888573456352, 'precision': 0.9686474662777981, 'recall': 0.6211330164419855, 'F1': 0.7569081758617415, 'macro_F1': 0.771902851770045, 'weighted_F1': 0.769826317961239, 'balanced_accuracy': 0.7972826033708229, 'AUC': 0.9624191619691737, 'FAR': np.float64(0.026567809700339822), 'TN': 9453, 'FP': 258, 'FN': 4862, 'TP': 7971, 'seconds': 8.788}
