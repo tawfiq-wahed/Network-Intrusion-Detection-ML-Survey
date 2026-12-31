@@ -5,7 +5,9 @@ Sheikh Nasim Limon and Tawfiq Bin Wahed
 
 This repository reproduces three classification baselines from two papers in our survey of network intrusion detection. Each model uses 41 features to classify a network connection as normal or an attack. The experiments use the same 22,544 test connections.
 
-[Open in Google Colab](https://colab.research.google.com/github/tawfiq-wahed/Network-Intrusion-Detection-ML-Survey/blob/main/NSL_KDD.ipynb) · [View the notebook](NSL_KDD.ipynb) · [Full results table](results/comparison.csv)
+[P01 notebook](P01/NSL_KDD.ipynb) · [Open P01 in Colab](https://colab.research.google.com/github/tawfiq-wahed/Network-Intrusion-Detection-ML-Survey/blob/main/P01/NSL_KDD.ipynb) · [Training](P01/reproduce.py) · [Comparison](P01/compare.py)
+
+[P02 notebook](P02/NSL_KDD.ipynb) · [Open P02 in Colab](https://colab.research.google.com/github/tawfiq-wahed/Network-Intrusion-Detection-ML-Survey/blob/main/P02/NSL_KDD.ipynb) · [Training](P02/reproduce.py) · [Comparison](P02/compare.py)
 
 ## Results
 
@@ -34,7 +36,7 @@ Logistic regression detected 4,917 more attacks at the cost of 661 additional fa
 
 ### Google Colab
 
-Open the [notebook in Colab](https://colab.research.google.com/github/tawfiq-wahed/Network-Intrusion-Detection-ML-Survey/blob/main/NSL_KDD.ipynb) and select **Runtime → Run all**. A CPU runtime is sufficient. The notebook downloads the data, trains the models and compares the scores with the published values. Download the results and log from the Colab file browser before the runtime closes if you want to keep your run.
+Choose the P01 or P02 Colab link above and select **Runtime → Run all**. Each notebook is self-contained. A CPU runtime is sufficient. Save the paper's results and log before closing the session.
 
 ### Local Python
 
@@ -50,19 +52,24 @@ Activate the environment in Windows PowerShell with `.\.venv\Scripts\Activate.ps
 
 ```bash
 python -m pip install -r requirements.txt
-python reproduce.py
-python compare.py
+
+# P01 (Table A18)
+python P01/reproduce.py
+python P01/compare.py
+
+# P02 (Table 3)
+python P02/reproduce.py
+python P02/compare.py
 ```
 
-[reproduce.py](reproduce.py) downloads the [NSL-KDD training and test files](https://github.com/defcom17/NSL_KDD) into `data/` and verifies their SHA-256 checksums. [compare.py](compare.py) reads the seven completed runs and calculates the differences from the paper values.
+Run either pair independently. Each training script downloads the [NSL-KDD data](https://github.com/defcom17/NSL_KDD) into its own `data/` directory and checks both files before training. Each comparison script can also run directly on the saved scores.
 
-**Rerunning the experiments replaces the local output files.**
+**Rerunning a paper replaces only that paper’s local outputs.** The top-level `logs/` and `results/` preserve the original combined run.
 
-| Output | Contents |
-| --- | --- |
-| [logs/training.log](logs/training.log) | Library versions, data checksums, input dimensions, model settings and scores |
-| [results/runs.csv](results/runs.csv) | One row per fit, including seed, metrics, prediction counts and elapsed time |
-| [results/comparison.csv](results/comparison.csv) | Published values, observed means, differences and sample standard deviations where available |
+| Paper | Training log | Individual scores | Published vs. reproduced |
+| --- | --- | --- | --- |
+| P01 | [Log](P01/logs/training.log) | [2 fits](P01/results/runs.csv) | [12 comparisons](P01/results/comparison.csv) |
+| P02 | [Log](P02/logs/training.log) | [5 fits](P02/results/runs.csv) | [3 comparisons](P02/results/comparison.csv) |
 
 ## Experimental design
 
@@ -88,4 +95,4 @@ The local encoder produced 122 features for P02. The paper reports 121. The scik
 
 The reproduction covers the selected NSL-KDD baselines only. It excludes the papers’ neural models, explanation experiments and other datasets.
 
-**Implementation credit.** Codex generated the code and ran the seven experiments locally. The notebook includes the saved outputs.
+**Implementation credit.** Codex generated the code and ran the seven experiments locally. The two notebooks retain the saved outputs from those runs.
